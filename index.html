@@ -1,0 +1,537 @@
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Workflow — Religion & Études (S1 & S2)</title>
+  <!-- Ton Favicon -->
+  <link rel="icon" type="image/jpg" href="favicon.jpg" />
+  <style>
+    :root {
+      --bg: #070c1a;
+      --panel: #0f172a;
+      --subcard: #16223d;
+      --subcard-2: #1c2b4d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #2b3f66;
+
+      --religion: #10b981;
+      --s1: #38bdf8;
+      --s2: #f59e0b;
+      --info: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #132142 0%, var(--bg) 70%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.92rem; }
+
+    /* GRANDES CASES PRINCIPALES */
+    .big-box {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .big-box.religion-main {
+      border-color: var(--religion);
+    }
+
+    .big-box.etudes-main {
+      border-color: var(--s1);
+    }
+
+    .big-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .big-title h2 { font-size: 1.35rem; }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+
+    /* PETITES CASES RELIGION */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-box {
+      background: var(--subcard);
+      border: 1px solid #334b7a;
+      border-left: 4px solid var(--religion);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .mini-box h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #6ee7b7;
+    }
+
+    .mini-box p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* SEMESTRES */
+    .semester-block {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(11, 18, 36, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .semester-header {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s1-color { color: var(--s1); }
+    .s2-color { color: var(--s2); }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    /* CARTE MATIÈRE + SOUS-CASE JUSTE EN DESSOUS */
+    .subject-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subject-card {
+      background: var(--subcard);
+      border: 1px solid #354f82;
+      border-top: 4px solid var(--s1);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .s2-card {
+      border-top-color: var(--s2);
+    }
+
+    .subject-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .subject-card ul {
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: #dbeafe;
+    }
+
+    .subject-card li { margin-bottom: 4px; }
+
+    /* SOUS-CASE SÉPARÉE JUSTE EN DESSOUS */
+    .split-subbox {
+      background: var(--subcard-2);
+      border: 1px dashed #60a5fa;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+    }
+
+    .s2-subbox {
+      border-color: #fbbf24;
+    }
+
+    .split-title {
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .split-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .split-col {
+      background: rgba(7, 12, 26, 0.55);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .split-col strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    .split-col p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    /* EXEMPLE INFORMATIQUE / ARCHITECTURE DÉTAILLÉ */
+    .info-spotlight {
+      margin-top: 18px;
+      background: #131b33;
+      border: 1.5px solid var(--info);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .info-spotlight h4 {
+      color: #c4b5fd;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    /* OUTIL RAPIDE POUR AJOUTER OU MODIFIER */
+    .note-box {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mon Workflow — Religion & Études</h1>
+      <p>1. Grande case Religion → 2. Études (Semestre 1 & Semestre 2) + sous-cases séparées</p>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- GRANDE CASE 1 : RELIGION                                -->
+    <!-- ===================================================== -->
+    <section class="big-box religion-main">
+      <div class="big-title">
+        <h2>🕌 Religion (Base & Repères du quotidien)</h2>
+        <span class="pill">Partie 1 • Priorité & Sérénité</span>
+      </div>
+
+      <div class="mini-grid">
+        <div class="mini-box">
+          <h3>🕰️ Prière</h3>
+          <p>Les 5 prières à l'heure comme repères fixes + ablutions (<em>wudu</em>) pour calmer l'esprit et poser l'intention (<em>Bismillah</em>).</p>
+        </div>
+
+        <div class="mini-box">
+          <h3>📖 Lecture + Invocation + Traduction Coran (Matin)</h3>
+          <p>Le matin : lire un peu de Coran, lire/comprendre sa traduction, et faire des invocations (<em>ad'iyah</em>) pour la clarté et le courage.</p>
+        </div>
+
+        <div class="mini-box">
+          <h3>📜 Histoire des prophètes (Soir)</h3>
+          <p>Le soir : lire ou écouter l'histoire d'un prophète pour méditer sur la patience, la constance et la confiance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- GRANDE CASE 2 : ÉTUDES (SEMESTRE 1 & SEMESTRE 2)      -->
+    <!-- ===================================================== -->
+    <section class="big-box etudes-main">
+      <div class="big-title">
+        <h2>🎓 Études — Ingénierie</h2>
+        <span class="pill">Partie 2 • Semestre 1 & Semestre 2</span>
+      </div>
+
+      <!-- ---------- SEMESTRE 1 ---------- -->
+      <div class="semester-block">
+        <div class="semester-header s1-color">📘 Premier Semestre</div>
+
+        <div class="subjects-grid">
+          <!-- 1. MATHS S1 -->
+          <div class="subject-stack">
+            <div class="subject-card">
+              <h4>📐 Maths (Semestre 1)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> fonctions, suites, limites, dérivées/intégrales, algèbre de base (selon ton cours).</li>
+                <li><strong>Méthode :</strong> comprendre le sens de la formule avant de calculer.</li>
+              </ul>
+            </div>
+            <div class="split-subbox">
+              <div class="split-title">Sous-case séparée — Maths</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Notions à maîtriser</strong>
+                  <p>Définitions, théorèmes, cas particuliers.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Application / TD</strong>
+                  <p>Exercices guidés → cas sans aide.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ANGLAIS S1 -->
+          <div class="subject-stack">
+            <div class="subject-card">
+              <h4>🌍 Anglais (Semestre 1)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> compréhension de textes, vocabulaire technique, structures de phrases simples et précises.</li>
+                <li><strong>Méthode :</strong> saisir l'idée générale d'abord, puis noter les mots clés.</li>
+              </ul>
+            </div>
+            <div class="split-subbox">
+              <div class="split-title">Sous-case séparée — Anglais</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Vocabulaire & Grammaire</strong>
+                  <p>Mots techniques + temps/structures clés.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Expression</strong>
+                  <p>Résumer à l'oral ou à l'écrit avec ses mots.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. STATIQUE S1 -->
+          <div class="subject-stack">
+            <div class="subject-card">
+              <h4>⚙️ Statique (Semestre 1)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> forces, moments, liaisons, équilibre d'un système (somme des forces = 0, moments = 0).</li>
+                <li><strong>Méthode :</strong> isoler le système, faire le schéma des forces, écrire les équations.</li>
+              </ul>
+            </div>
+            <div class="split-subbox">
+              <div class="split-title">Sous-case séparée — Statique</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Schéma & Forces</strong>
+                  <p>Repère, actions mécaniques, liaisons.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Résolution</strong>
+                  <p>Projections et équations d'équilibre.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. LOGIQUE S1 -->
+          <div class="subject-stack">
+            <div class="subject-card">
+              <h4>🔀 Logique (Semestre 1)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> logique propositionnelle, tables de vérité, opérateurs (ET, OU, NON, implication), algèbre de Boole.</li>
+                <li><strong>Méthode :</strong> tester chaque cas (0/1 ou Vrai/Faux) méthodiquement.</li>
+              </ul>
+            </div>
+            <div class="split-subbox">
+              <div class="split-title">Sous-case séparée — Logique</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Règles & Tables</strong>
+                  <p>Opérateurs, lois de De Morgan, vérité.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Simplification</strong>
+                  <p>Expressions booléennes et circuits.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. ARCHITECTURE DES ORDINATEURS S1 -->
+          <div class="subject-stack">
+            <div class="subject-card">
+              <h4>💻 Architecture des ordinateurs (Semestre 1)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> fonctionnement d'un ordinateur : CPU, UAL, registres, mémoire, bus, cycle fetch-decode-execute, binaire/hexa.</li>
+                <li><strong>Méthode :</strong> suivre comment une instruction et une donnée circulent dans la machine.</li>
+              </ul>
+            </div>
+            <div class="split-subbox">
+              <div class="split-title">Sous-case séparée — Info & Architecture</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Langages à connaître</strong>
+                  <p>Bases d'algorithmique, C / Python / Assembleur (selon ton cours).</p>
+                </div>
+                <div class="split-col">
+                  <strong>Ordinateur & Matériel</strong>
+                  <p>CPU, mémoire, bus, codage binaire/hexadécimal.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exemple détaillé demandé sur Informatique + Architecture -->
+        <div class="info-spotlight">
+          <h4>💡 Exemple concret (Informatique & Architecture des ordinateurs)</h4>
+          <div class="split-cols">
+            <div class="split-col">
+              <strong>Case 1 : Langages de programmation à connaître</strong>
+              <p>Comprendre les variables, conditions, boucles et fonctions (ex. C ou Python) pour écrire des instructions claires.</p>
+            </div>
+            <div class="split-col">
+              <strong>Case 2 : Ordinateur & Architecture</strong>
+              <p>Comprendre comment le programme est stocké en mémoire et exécuté par le processeur (registres, bus, cycles).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- SEMESTRE 2 ---------- -->
+      <div class="semester-block">
+        <div class="semester-header s2-color">📙 Deuxième Semestre</div>
+
+        <div class="subjects-grid">
+          <!-- 1. MATÉRIAUX S2 -->
+          <div class="subject-stack">
+            <div class="subject-card s2-card">
+              <h4>🧱 Matériaux (Semestre 2)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> familles de matériaux (métaux, polymères, céramiques, composites), propriétés mécaniques, thermiques et choix selon l'usage.</li>
+                <li><strong>Méthode :</strong> relier la structure du matériau à son comportement réel.</li>
+              </ul>
+            </div>
+            <div class="split-subbox s2-subbox">
+              <div class="split-title">Sous-case séparée — Matériaux</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Propriétés</strong>
+                  <p>Résistance, dureté, densité, conductivité.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Choix technique</strong>
+                  <p>Quel matériau pour quel besoin et quel coût ?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. DIMENSIONNEMENT S2 -->
+          <div class="subject-stack">
+            <div class="subject-card s2-card">
+              <h4>📏 Dimensionnement (Semestre 2)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> contrainte, déformation, résistance des matériaux (RDM), coefficient de sécurité, choisir la bonne section/épaisseur.</li>
+                <li><strong>Méthode :</strong> vérifier que la pièce supporte l'effort sans casser ni trop se déformer.</li>
+              </ul>
+            </div>
+            <div class="split-subbox s2-subbox">
+              <div class="split-title">Sous-case séparée — Dimensionnement</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Contraintes & Limites</strong>
+                  <p>Traction, flexion, cisaillement, limite élastique.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Calcul & Sécurité</strong>
+                  <p>Dimensionner avec marge de sécurité.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. MATHÉMATIQUES S2 -->
+          <div class="subject-stack">
+            <div class="subject-card s2-card">
+              <h4>📐 Mathématiques (Semestre 2)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> approfondissement analyse, matrices/algèbre linéaire, intégrales, équations différentielles ou probabilités (selon ton programme).</li>
+                <li><strong>Méthode :</strong> un concept à la fois + exercices progressifs.</li>
+              </ul>
+            </div>
+            <div class="split-subbox s2-subbox">
+              <div class="split-title">Sous-case séparée — Maths S2</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Outils théoriques</strong>
+                  <p>Notations, propriétés, méthodes de résolution.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Entraînement</strong>
+                  <p>Refaire les exercices types sans regarder le corrigé.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. ANGLAIS S2 -->
+          <div class="subject-stack">
+            <div class="subject-card s2-card">
+              <h4>🌍 Anglais (Semestre 2)</h4>
+              <ul>
+                <li><strong>À apprendre :</strong> anglais technique et scientifique, lecture de documents/notices, vocabulaire d'ingénierie et d'informatique.</li>
+                <li><strong>Méthode :</strong> pratiquer un peu chaque jour (10–15 min) plutôt que tout d'un coup.</li>
+              </ul>
+            </div>
+            <div class="split-subbox s2-subbox">
+              <div class="split-title">Sous-case séparée — Anglais S2</div>
+              <div class="split-cols">
+                <div class="split-col">
+                  <strong>Lexique Ingénieur</strong>
+                  <p>Termes techniques, consignes, documentation.</p>
+                </div>
+                <div class="split-col">
+                  <strong>Compréhension & Rédaction</strong>
+                  <p>Lire, comprendre et formuler clairement.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note-box">
+        Astuce GitHub : tu peux modifier directement les textes dans ce fichier <code>index.html</code> pour ajouter d'autres matières du Semestre 2 ou préciser tes chapitres exacts.
+      </p>
+    </section>
+  </div>
+</body>
+</html>
